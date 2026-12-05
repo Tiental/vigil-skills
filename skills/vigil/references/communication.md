@@ -1,6 +1,6 @@
 # Chats and messages
 
-A chat is a channel. A direct chat has exactly two participants; a group has a name and any number. The user sees only the chats they are in, and so do you.
+A chat is a channel. A direct chat has exactly two participants; a group has any number and usually a name. The user sees only the chats they are in, and so do you.
 
 Every message has a `kind`: `text`, `voice_note`, `photo`, `video`, `audio`, `file`, `voice_call`, `beacon_scan`, `patrol_request`, `vehicle` or `person`.
 

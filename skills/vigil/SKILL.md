@@ -53,7 +53,7 @@ Save it in a temporary folder, not in the user's project. Field descriptions say
 ## Where things are
 
 - `identity` is the caller.
-- `directory { organization(id: ...) }` holds one organization's `sites`, `beacons`, `devices`, `members`, `agentMemberships`, `roles`, `artifacts` and `channels`. Lists return `{ items { ... } }` and take `filter`, `sort` and `paging: { page_no, page_limit }`.
+- `directory { organization(id: ...) }` holds one organization's `sites`, `beacons`, `devices`, `members`, `agentMemberships`, `artifacts`, `channels` and `roles`. All but `roles`, which is a plain list, return `{ items { ... } }` and take `filter`, `sort` and `paging: { page_no, page_limit }`.
 - `infrastructure { site(id:) beacon(id:) device(id:) }` reads one record.
 - `communication { channel(id:) message(id:) }` reads a chat or a message.
 - Changes are grouped by area under the mutation root, such as `infrastructure`, `communication`, `artifacts`, `invitation` and `membership`.
