@@ -43,7 +43,7 @@ Other assistants keep skills in their own folder, such as `~/.codex/skills` for 
 
 ## Connect it to your Vigil account
 
-1. Create a personal access token in the Vigil console under **Account settings → API tokens**. See [Create a personal access token](https://vigilsecure.net/docs/setup/create-a-personal-access-token/).
+1. Create a personal access token in the Vigil console under **Account settings → API tokens**. See [Create an access token](https://vigilsecure.net/docs/setup/use-vigil-with-ai/#step-1-create-an-access-token).
 2. Set two environment variables where your assistant runs:
 
    ```sh
