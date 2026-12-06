@@ -72,4 +72,4 @@ Archiving hides the artifact from lists and stops its share links.
 
 ## Regular reports
 
-You run only when the user asks. A report every Monday morning is a job for one of the organization's own agents inside Vigil, which can publish artifacts on a schedule. Offer to write the instructions for that agent. See https://vigilsecure.net/docs/examples/client-reports/.
+You run only when the user asks. A report every Monday morning is a job for one of the organization's own agents inside Vigil, which can publish artifacts on a schedule. Offer to write the instructions for that agent. See https://next.vigilsecure.net/docs/examples/client-reports/.

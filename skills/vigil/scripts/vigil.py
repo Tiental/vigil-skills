@@ -8,7 +8,7 @@ import urllib.request
 
 missing = [name for name in ("VIGIL_API_URL", "VIGIL_API_TOKEN") if not os.environ.get(name)]
 if missing:
-    sys.exit(f"Set {' and '.join(missing)} first. See https://vigilsecure.net/docs/setup/use-vigil-with-ai/")
+    sys.exit(f"Set {' and '.join(missing)} first. See https://next.vigilsecure.net/docs/setup/use-vigil-with-ai/")
 
 GRAPHQL_URL = os.environ["VIGIL_API_URL"]
 AUTHORIZATION = {"Authorization": f"Bearer {os.environ['VIGIL_API_TOKEN']}"}

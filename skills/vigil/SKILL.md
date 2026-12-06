@@ -9,16 +9,16 @@ Vigil is a security operations platform for guarding companies. A company's work
 
 You work with Vigil through its GraphQL API, as the person whose personal access token you were given. You can do what they can do, in every organization they belong to, and nothing more.
 
-Documentation for people is at https://vigilsecure.net/docs/ and as plain text at https://vigilsecure.net/llms.txt.
+Documentation for people is at https://next.vigilsecure.net/docs/ and as plain text at https://next.vigilsecure.net/llms.txt.
 
 ## Credentials
 
 Two environment variables must be set before you start:
 
-- `VIGIL_API_URL` is the GraphQL endpoint, for example `https://vigilsecure.net/api/graphql`.
+- `VIGIL_API_URL` is the GraphQL endpoint, for example `https://next.vigilsecure.net/api/graphql`.
 - `VIGIL_API_TOKEN` is a personal access token. It starts with `vigil_pat_`.
 
-If either is missing, stop and ask the user to set it; https://vigilsecure.net/docs/setup/use-vigil-with-ai/ explains how. Never ask them to paste the token into the conversation. Never print, store or send the token anywhere other than this API.
+If either is missing, stop and ask the user to set it; https://next.vigilsecure.net/docs/setup/use-vigil-with-ai/ explains how. Never ask them to paste the token into the conversation. Never print, store or send the token anywhere other than this API.
 
 ## Making a request
 

@@ -2,7 +2,7 @@
 
 Usage: gql.py 'QUERY' ['{"variable": "value"}']
 
-Reads VIGIL_API_URL (for example https://vigilsecure.net/api/graphql) and
+Reads VIGIL_API_URL (for example https://next.vigilsecure.net/api/graphql) and
 VIGIL_API_TOKEN (a personal access token) from the environment.
 Prints the JSON response. Check its `errors` array.
 """
@@ -15,7 +15,7 @@ import urllib.request
 
 missing = [name for name in ("VIGIL_API_URL", "VIGIL_API_TOKEN") if not os.environ.get(name)]
 if missing:
-    sys.exit(f"Set {' and '.join(missing)} first. See https://vigilsecure.net/docs/setup/use-vigil-with-ai/")
+    sys.exit(f"Set {' and '.join(missing)} first. See https://next.vigilsecure.net/docs/setup/use-vigil-with-ai/")
 if len(sys.argv) < 2:
     sys.exit(__doc__)
 
