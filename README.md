@@ -1,6 +1,6 @@
 # Vigil skills
 
-Skills that teach an AI assistant to work with [Vigil](https://vigilsecure.net), the security operations platform for guarding companies. With them, an assistant such as Claude Code, Codex or Cursor can read and change your Vigil organization through the Vigil API: look up who is signed in at a site, summarise last night's patrols, request a patrol, post in a chat, or publish a report for a client.
+Skills that teach an AI assistant to work with [Vigil](https://next.vigilsecure.net), the security operations platform for guarding companies. With them, an assistant such as Claude Code, Codex or Cursor can read and change your Vigil organization through the Vigil API: look up who is signed in at a site, summarise last night's patrols, request a patrol, post in a chat, or publish a report for a client.
 
 The skills follow the open [Agent Skills](https://agentskills.io) format, so they work in any assistant that supports it.
 
@@ -43,11 +43,11 @@ Other assistants keep skills in their own folder, such as `~/.codex/skills` for 
 
 ## Connect it to your Vigil account
 
-1. Create a personal access token in the Vigil console under **Account settings → API tokens**. See [Create an access token](https://vigilsecure.net/docs/setup/use-vigil-with-ai/#step-1-create-an-access-token).
+1. Create a personal access token in the Vigil console under **Account settings → API tokens**. See [Create an access token](https://next.vigilsecure.net/docs/setup/use-vigil-with-ai/#step-1-create-an-access-token).
 2. Set two environment variables where your assistant runs:
 
    ```sh
-   export VIGIL_API_URL="https://vigilsecure.net/api/graphql"
+   export VIGIL_API_URL="https://next.vigilsecure.net/api/graphql"
    export VIGIL_API_TOKEN="vigil_pat_…"
    ```
 
@@ -55,7 +55,7 @@ Other assistants keep skills in their own folder, such as `~/.codex/skills` for 
 
 A token can do everything you can do in Vigil, in every organization you belong to. Keep it out of chat messages and source control, give it a short expiry, and revoke it when you no longer need it. The skill tells the assistant to ask before it changes anything.
 
-[Use Vigil with AI](https://vigilsecure.net/docs/setup/use-vigil-with-ai/) has the full guide.
+[Use Vigil with AI](https://next.vigilsecure.net/docs/setup/use-vigil-with-ai/) has the full guide.
 
 ## For maintainers
 

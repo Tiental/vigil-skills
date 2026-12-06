@@ -79,4 +79,4 @@ You are not woken when a scan arrives. Read the request again when the user asks
 
 ## Patrols on a schedule
 
-You run only when the user asks. Patrols every few hours are a job for one of the organization's own agents inside Vigil, which has the same abilities and a schedule. Offer to write the instructions for that agent. See https://vigilsecure.net/docs/examples/guard-patrols/.
+You run only when the user asks. Patrols every few hours are a job for one of the organization's own agents inside Vigil, which has the same abilities and a schedule. Offer to write the instructions for that agent. See https://next.vigilsecure.net/docs/examples/guard-patrols/.

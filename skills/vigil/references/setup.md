@@ -53,7 +53,7 @@ python3 scripts/gql.py 'mutation ($org: UUID!, $email: String!, $roles: [UUID!]!
 - Pass `mobile` instead of `email` for an SMS. The number must be in international format, such as `+27821234567`.
 - The user cannot give roles that hold more than they hold themselves.
 - Guards do not need an invitation. A guard joins with the guard role the first time they sign in, with their South African ID number, on a device linked to the organization.
-- Default roles, from least to most access: guard, supervisor, operator, manager, admin, owner. https://vigilsecure.net/docs/concepts/roles/ lists what each can do.
+- Default roles, from least to most access: guard, supervisor, operator, manager, admin, owner. https://next.vigilsecure.net/docs/concepts/roles/ lists what each can do.
 
 ## Devices
 
@@ -61,4 +61,4 @@ Linking a device to an organization is done by scanning the QR code on the devic
 
 ## Agents
 
-The organization's own AI agents run inside Vigil, on schedules and in chats. To set one up, the user creates it under Directory, Agents in the console and gives it instructions and roles. You can draft those instructions. See https://vigilsecure.net/docs/concepts/agents/.
+The organization's own AI agents run inside Vigil, on schedules and in chats. To set one up, the user creates it under Directory, Agents in the console and gives it instructions and roles. You can draft those instructions. See https://next.vigilsecure.net/docs/concepts/agents/.

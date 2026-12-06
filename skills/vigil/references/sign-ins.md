@@ -45,4 +45,4 @@ python3 scripts/gql.py 'mutation ($device: UUID!, $user: UUID!) { infrastructure
 
 ## Doing this regularly
 
-You run only when the user asks. To have coverage checked every hour, or shifts ended at a set time, the organization gives the job to one of its own agents inside Vigil, which runs on a schedule. Offer to write the instructions for that agent. See https://vigilsecure.net/docs/examples/guard-check-ins/.
+You run only when the user asks. To have coverage checked every hour, or shifts ended at a set time, the organization gives the job to one of its own agents inside Vigil, which runs on a schedule. Offer to write the instructions for that agent. See https://next.vigilsecure.net/docs/examples/guard-check-ins/.
