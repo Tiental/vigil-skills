@@ -44,7 +44,7 @@ MESSAGE
 - The quoted here-document keeps quotes, dollar signs and new lines as written.
 - Messages are plain text, at most 8,000 characters. Markdown is not rendered.
 - Keep it short. Guards read on a phone during a shift.
-- It prints `posted` and the message id, or `not posted:` and the reason. After `not posted`, fix the cause before you try again, so the same message is not sent twice.
+- It prints `posted` and the message id, or `failed:` and the reason. After `failed`, fix the cause before you try again, so the same message is not sent twice.
 
 ## Send a file or photo
 
@@ -65,7 +65,7 @@ python3 scripts/gql.py 'mutation ($org: UUID!, $user: UUID!) { communication { c
 Find a person by name:
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { members(filter: { nameContains: $name }) { items { userId name roles { name } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Sipho"}'
+python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { members(filter: { search: $name }) { items { userId name roles { name } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Sipho"}'
 ```
 
 And the organization's agents:
