@@ -8,4 +8,4 @@ import sys
 from vigil import destination, post
 
 channel, _ = destination(sys.argv[1:])
-post(channel, {"text": {"text": sys.stdin.read().rstrip()}})
+post(channel, {"text": {"body": sys.stdin.read().rstrip()}})
