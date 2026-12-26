@@ -25,7 +25,7 @@ python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org)
 Read the site's coordinates, then search near them:
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { nameContains: $name }) { items { id name latitude longitude } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
+python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { search: $name }) { items { id name latitude longitude } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
 ```
 
 ```sh
@@ -35,7 +35,7 @@ python3 scripts/gql.py 'query ($org: UUID!, $near: DeviceNearInput!) { directory
 - `near` takes a point and a `range` in metres, and lists the devices whose last reported position is within it, nearest first. 300 metres suits most sites; a large estate needs more.
 - A site without a latitude and longitude cannot be searched this way. Say so, and ask which devices belong to it.
 - Check `location.fixedAt`. A position hours old means the device has been off or out of signal, so say so instead of treating it as on site.
-- If several sites match the name, pick the exact one, or ask.
+- The search also looks in site descriptions. If several sites match, pick the one with that exact name, or ask.
 
 ## One device's history
 

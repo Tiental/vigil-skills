@@ -1,4 +1,4 @@
-"""Shared by say.py and send_file.py: the Vigil API as the owner of the token."""
+"""Shared by say.py, send_file.py and publish_report.py: the Vigil API as the owner of the token."""
 
 import json
 import os
@@ -17,7 +17,6 @@ TIMEOUT_SECONDS = 30
 POST = """mutation ($channel: UUID!, $input: PostMessageInput!) {
   communication { message { post(channelId: $channel, input: $input) { id } } }
 }"""
-CHANNEL = "query ($id: UUID!) { communication { channel(id: $id) { organizationId } } }"
 UPLOAD_REQUEST = """mutation ($org: UUID!, $input: UploadRequestInput!) {
   asset { uploadRequest(organizationId: $org, input: $input) {
     uploadUrl method headers { name value } asset { id }
@@ -27,7 +26,7 @@ UPLOAD_CONFIRM = "mutation ($id: UUID!) { asset { uploadConfirm(id: $id) { statu
 
 
 def fail(reason):
-    print(f"not posted: {reason}")
+    print(f"failed: {reason}")
     sys.exit(1)
 
 
@@ -65,15 +64,12 @@ def destination(arguments):
     return arguments[1], arguments[2:]
 
 
-def upload(channel, content, mime_type):
-    """Store bytes as media in the chat's organization and return the media id."""
-    found = graphql(CHANNEL, {"id": channel})["communication"]["channel"]
-    if not found:
-        fail("there is no such chat, or you are not in it")
+def upload(organization, content, mime_type):
+    """Store bytes as media in the organization and return the media id."""
     requested = graphql(
         UPLOAD_REQUEST,
         {
-            "org": found["organizationId"],
+            "org": organization,
             "input": {"mimeType": mime_type, "sizeBytes": len(content)},
         },
     )["asset"]["uploadRequest"]

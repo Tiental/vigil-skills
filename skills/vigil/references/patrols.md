@@ -35,7 +35,7 @@ Get the user's go-ahead before step 4. The request sounds on the guard's device.
 ### 1. Find the site's beacons
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { nameContains: $name }) { items { id name latitude longitude beacons { items { id name kind enabled } } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
+python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { search: $name }) { items { id name latitude longitude beacons { items { id name kind enabled } } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
 ```
 
 Use only enabled beacons of kind `qr` or `geo`. A patrol request refuses `nfc`, `ble` and `wifi` beacons, because the guard app cannot scan them yet. Use the beacons the user names, or all of the site's scannable beacons for a full patrol.

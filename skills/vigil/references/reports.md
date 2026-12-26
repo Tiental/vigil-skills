@@ -4,7 +4,7 @@ An artifact is a finished page published to an organization, such as a patrol re
 
 ## Permissions
 
-`artifact:read` to list and open, `artifact:create` to publish, `artifact:update` to replace, `artifact:archive` to retire, `artifact:share` to create and revoke public links.
+`artifact:read` to list and open, `artifact:create` and `artifact:update` to publish, `artifact:update` to replace, `artifact:archive` to retire, `artifact:share` to create and revoke public links.
 
 ## List artifacts
 
@@ -26,22 +26,19 @@ Write the page to a file first and show the user before you publish it.
 
 ## Publish
 
-Build the variables from the file, so the HTML is escaped correctly:
-
 ```sh
-python3 -c 'import json,sys; print(json.dumps({"org": sys.argv[1], "input": {"title": sys.argv[2], "description": sys.argv[3], "html": open(sys.argv[4]).read()}}))' ORGANIZATION_ID "Rosebank Mall patrols, 1 to 7 December" "Every patrol, who walked it and what was missed" report.html > variables.json
-python3 scripts/gql.py 'mutation ($org: UUID!, $input: CreateArtifactInput!) { artifacts { artifact { create(organizationId: $org, input: $input) { id title } } } }' "$(cat variables.json)"
+python3 scripts/publish_report.py --org ORGANIZATION_ID report.html "Rosebank Mall patrols, 1 to 7 December" "Every patrol, who walked it and what was missed"
 ```
 
-The title is 1 to 200 characters and the description at most 1,000.
+The title is 1 to 200 characters. The description is optional and at most 1,000. It prints `published` and the report's id, which is the `ARTIFACT_ID` below, or `failed:` and the reason.
 
-To replace a report with a corrected version, update it. Its share links then show the new page:
+To replace the page with a corrected version, give the report's id instead of the organization. Its share links then show the new page:
 
 ```sh
-python3 scripts/gql.py 'mutation ($id: UUID!, $input: UpdateArtifactInput!) { artifacts { artifact { update(id: $id, input: $input) { id updatedAt } } } }' "$(cat variables.json)"
+python3 scripts/publish_report.py --replace ARTIFACT_ID report.html
 ```
 
-Here `variables.json` holds `{"id": "ARTIFACT_ID", "input": {"html": "..."}}`.
+Without a title and description, the report keeps the ones it has.
 
 ## Share with a client
 

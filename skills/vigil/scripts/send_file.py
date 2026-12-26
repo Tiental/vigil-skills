@@ -6,7 +6,9 @@ Usage: send_file.py --to CHAT_ID PATH [CAPTION]
 import os
 import sys
 
-from vigil import destination, fail, post, upload
+from vigil import destination, fail, graphql, post, upload
+
+CHANNEL = "query ($id: UUID!) { communication { channel(id: $id) { organizationId } } }"
 
 BY_ENDING = {
     ".csv": "text/csv",
@@ -50,7 +52,10 @@ if not mime_type:
         f"{name} is not a type that can be sent: a JPEG, PNG, WebP or GIF image under any name, "
         f"or a file ending in {', '.join(sorted(ending[1:] for ending in BY_ENDING))}"
     )
-media_id = upload(channel, content, mime_type)
+chat = graphql(CHANNEL, {"id": channel})["communication"]["channel"]
+if not chat:
+    fail("there is no such chat, or you are not in it")
+media_id = upload(chat["organizationId"], content, mime_type)
 if mime_type.startswith("image/"):
     post(channel, {"photo": {"mediaId": media_id, **caption}})
 else:
