@@ -17,7 +17,7 @@ A direct chat has no `name`; name it by its other participant.
 Newest first, 25 at a time:
 
 ```sh
-python3 scripts/gql.py 'query ($id: UUID!) { communication { channel(id: $id) { name messages(paging: { page_limit: 25 }) { items { id kind sentAt author { kind actor { displayName } label } content { ... on TextContent { text } ... on VoiceNoteContent { transcript } ... on PhotoContent { caption } ... on BeaconScanContent { scannedAt beacon { name } } } } } } } }' '{"id": "CHAT_ID"}'
+python3 scripts/gql.py 'query ($id: UUID!) { communication { channel(id: $id) { name messages(paging: { page_limit: 25 }) { items { id kind sentAt author { kind actor { displayName } label } content { ... on TextContent { body } ... on VoiceNoteContent { transcript } ... on PhotoContent { caption } ... on BeaconScanContent { scannedAt beacon { name } } } } } } } }' '{"id": "CHAT_ID"}'
 ```
 
 - `author.kind` is `user`, `agent`, `device`, `system` or `webhook`.
