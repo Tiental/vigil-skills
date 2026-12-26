@@ -5,13 +5,13 @@
 A site is a place the organization is responsible for. Give it coordinates, because the map and the search for devices near a site both need them.
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org) { sites(paging: { page_limit: 100 }) { items { id name description latitude longitude beacons { items { id name kind enabled } } } } } } }' '{"org": "ORGANIZATION_ID"}'
+python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org) { sites(paging: { page_limit: 100 }) { items { id name description location { latitude longitude } beacons { items { id name kind enabled } } } } } } }' '{"org": "ORGANIZATION_ID"}'
 ```
 
 Create one (`site:create`):
 
 ```sh
-python3 scripts/gql.py 'mutation ($org: UUID!, $input: CreateSiteInput!) { infrastructure { site { create(organizationId: $org, input: $input) { id name } } } }' '{"org": "ORGANIZATION_ID", "input": {"name": "Rosebank Mall", "description": "Client: Acme Property. Main entrance on Cradock Avenue.", "latitude": -26.1467, "longitude": 28.0436}}'
+python3 scripts/gql.py 'mutation ($org: UUID!, $input: CreateSiteInput!) { infrastructure { site { create(organizationId: $org, input: $input) { id name } } } }' '{"org": "ORGANIZATION_ID", "input": {"name": "Rosebank Mall", "description": "Client: Acme Property. Main entrance on Cradock Avenue.", "location": {"latitude": -26.1467, "longitude": 28.0436}}}'
 ```
 
 - Ask the user for the address or a point on the map. Do not invent coordinates; a site in the wrong place hides real devices from it.
@@ -47,7 +47,7 @@ python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org)
 Invite somebody by email or mobile number (`invitation:create`). Get the user's go-ahead first: this sends a real email or SMS.
 
 ```sh
-python3 scripts/gql.py 'mutation ($org: UUID!, $email: String!, $roles: [UUID!]!) { invitation { send(organizationId: $org, email: $email, roleIds: $roles) { id } } }' '{"org": "ORGANIZATION_ID", "email": "thandi@example.co.za", "roles": ["ROLE_ID"]}'
+python3 scripts/gql.py 'mutation ($org: UUID!, $email: String!, $roles: [UUID!]!) { directory { invitation { send(organizationId: $org, email: $email, roleIds: $roles) { id } } } }' '{"org": "ORGANIZATION_ID", "email": "thandi@example.co.za", "roles": ["ROLE_ID"]}'
 ```
 
 - Pass `mobile` instead of `email` for an SMS. The number must be in international format, such as `+27821234567`.

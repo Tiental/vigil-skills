@@ -2,7 +2,7 @@
 
 A chat is a channel. A direct chat has exactly two participants; a group has any number and usually a name. The user sees only the chats they are in, and so do you.
 
-Every message has a `kind`: `text`, `voice_note`, `photo`, `video`, `audio`, `file`, `voice_call`, `beacon_scan`, `patrol_request`, `vehicle` or `person`.
+Every message has a `kind`: `text`, `voice_note`, `photo`, `video`, `audio`, `file`, `voice_call`, `beacon_scan`, `patrol_request`, `vehicle`, `person`, `location`, `panic`, `panic_ended` or `artifact_discussion`.
 
 ## List the user's chats
 
@@ -56,22 +56,22 @@ It takes `jpg`, `png`, `webp`, `gif` and `heic`, which are posted as photos, and
 
 ## Open a direct chat
 
-A direct chat that already exists is returned instead of a new one. Use `userId` for a person and `agentId` for an agent.
+A direct chat that already exists is returned instead of a new one. People and agents are both added by their `actorId`, which is not their user or agent id.
 
 ```sh
-python3 scripts/gql.py 'mutation ($org: UUID!, $user: UUID!) { communication { channel { create(organizationId: $org, input: { kind: direct, participants: [{ userId: $user }] }) { id } } } }' '{"org": "ORGANIZATION_ID", "user": "USER_ID"}'
+python3 scripts/gql.py 'mutation ($org: UUID!, $actor: UUID!) { communication { channel { create(organizationId: $org, input: { kind: direct, actorIds: [$actor] }) { id } } } }' '{"org": "ORGANIZATION_ID", "actor": "ACTOR_ID"}'
 ```
 
 Find a person by name:
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { members(filter: { search: $name }) { items { userId name roles { name } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Sipho"}'
+python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { members(filter: { search: $name }) { items { actorId userId name roles { name } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Sipho"}'
 ```
 
 And the organization's agents:
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org) { agentMemberships { items { agent { id name description } } } } } }' '{"org": "ORGANIZATION_ID"}'
+python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org) { agentMemberships { items { actorId agent { id name description } } } } } }' '{"org": "ORGANIZATION_ID"}'
 ```
 
 ## Ask an agent
