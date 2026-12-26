@@ -18,14 +18,14 @@ python3 scripts/gql.py 'query ($org: UUID!) { directory { organization(id: $org)
 - `user` is `null` when nobody is signed in. Otherwise it names the user and when they signed in, as the device last reported it.
 - `state.sampledAt` is when the device last reported. Devices report every ten minutes. A sample more than about half an hour old means the device is off, flat or out of signal.
 - `signal.level` runs from 0 to 4.
-- Use `user.userId`, not `user.id`, wherever a query asks for a user id.
+- `user.userId` is the user's id. `user.id` is their actor id, which is what opening a chat with them takes.
 
 ## Find the devices at a site
 
 Read the site's coordinates, then search near them:
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { search: $name }) { items { id name latitude longitude } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
+python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { search: $name }) { items { id name location { latitude longitude } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
 ```
 
 ```sh
@@ -33,7 +33,7 @@ python3 scripts/gql.py 'query ($org: UUID!, $near: DeviceNearInput!) { directory
 ```
 
 - `near` takes a point and a `range` in metres, and lists the devices whose last reported position is within it, nearest first. 300 metres suits most sites; a large estate needs more.
-- A site without a latitude and longitude cannot be searched this way. Say so, and ask which devices belong to it.
+- A site whose `location` is null cannot be searched this way. Say so, and ask which devices belong to it.
 - Check `location.fixedAt`. A position hours old means the device has been off or out of signal, so say so instead of treating it as on site.
 - The search also looks in site descriptions. If several sites match, pick the one with that exact name, or ask.
 
@@ -42,10 +42,10 @@ python3 scripts/gql.py 'query ($org: UUID!, $near: DeviceNearInput!) { directory
 What happened on it, newest first:
 
 ```sh
-python3 scripts/gql.py 'query ($id: UUID!) { infrastructure { device(id: $id) { name serialNumber events(paging: { page_limit: 50 }) { items { __typename occurredAt ... on DeviceSignedInEvent { user { name } } ... on DeviceSignedOutEvent { user { name } } } } } } }' '{"id": "DEVICE_ID"}'
+python3 scripts/gql.py 'query ($id: UUID!) { infrastructure { device(id: $id) { name serialNumber events(paging: { page_limit: 50 }) { items { __typename occurredAt ... on MemberSignedInEvent { user { name } } ... on MemberSignedOutEvent { user { name } } } } } } }' '{"id": "DEVICE_ID"}'
 ```
 
-Event types include `DeviceSignedInEvent`, `DeviceSignedOutEvent`, `DeviceChargerConnectedEvent`, `DeviceChargerDisconnectedEvent`, `DeviceMotionChangedEvent`, `DeviceWifiConnectedEvent`, `DeviceWifiDisconnectedEvent`, `DeviceLinkedEvent` and `DeviceUnlinkedEvent`. Look up each type's fields in the schema.
+Event types include `MemberSignedInEvent`, `MemberSignedOutEvent`, `DeviceChargerConnectedEvent`, `DeviceChargerDisconnectedEvent`, `DeviceMotionChangedEvent`, `DeviceWifiConnectedEvent`, `DeviceWifiDisconnectedEvent`, `DeviceLinkedEvent` and `DeviceUnlinkedEvent`. Look up each type's fields in the schema.
 
 Battery, signal and position over time:
 

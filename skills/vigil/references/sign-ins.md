@@ -16,7 +16,7 @@ Follow [devices.md](devices.md) to find the devices at the site. If any device t
 Send it to the nearest device, or to the one the user names:
 
 ```sh
-python3 scripts/gql.py 'mutation ($id: UUID!) { infrastructure { device { command(deviceId: $id, command: { requestSignIn: true }) { id kind expiresAt } } } }' '{"id": "DEVICE_ID"}'
+python3 scripts/gql.py 'mutation ($id: UUID!) { infrastructure { device { command(id: $id, command: { requestSignIn: true }) { id kind expiresAt } } } }' '{"id": "DEVICE_ID"}'
 ```
 
 - A device that already has somebody signed in ignores the request, so it never interrupts a shift.
@@ -29,7 +29,7 @@ python3 scripts/gql.py 'mutation ($id: UUID!) { infrastructure { device { comman
 Only when the user tells you the shift is over. Pass the `userId` from the device's `user`, not its `id`.
 
 ```sh
-python3 scripts/gql.py 'mutation ($device: UUID!, $user: UUID!) { infrastructure { device { command(deviceId: $device, command: { signOut: { userId: $user } }) { id kind expiresAt } } } }' '{"device": "DEVICE_ID", "user": "USER_ID"}'
+python3 scripts/gql.py 'mutation ($device: UUID!, $user: UUID!) { infrastructure { device { command(id: $device, command: { signOut: { userId: $user } }) { id kind expiresAt } } } }' '{"device": "DEVICE_ID", "user": "USER_ID"}'
 ```
 
 - The device returns to its sign-in screen at once, without asking the guard.
