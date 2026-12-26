@@ -35,7 +35,7 @@ Get the user's go-ahead before step 4. The request sounds on the guard's device.
 ### 1. Find the site's beacons
 
 ```sh
-python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { search: $name }) { items { id name latitude longitude beacons { items { id name kind enabled } } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
+python3 scripts/gql.py 'query ($org: UUID!, $name: String!) { directory { organization(id: $org) { sites(filter: { search: $name }) { items { id name location { latitude longitude } beacons { items { id name kind enabled } } } } } } }' '{"org": "ORGANIZATION_ID", "name": "Rosebank"}'
 ```
 
 Use only enabled beacons of kind `qr` or `geo`. A patrol request refuses `nfc`, `ble` and `wifi` beacons, because the guard app cannot scan them yet. Use the beacons the user names, or all of the site's scannable beacons for a full patrol.
@@ -46,16 +46,16 @@ Find the devices near the site and who is signed in on them, as [devices.md](dev
 
 ### 3. Open a chat with them
 
-A direct chat that already exists is returned instead of a new one. The patrol then lives in the user's own direct chat with the guard.
+A direct chat that already exists is returned instead of a new one. The patrol then lives in the user's own direct chat with the guard. `ACTOR_ID` is the `id` of the device's `user`, not its `userId`.
 
 ```sh
-python3 scripts/gql.py 'mutation ($org: UUID!, $user: UUID!) { communication { channel { create(organizationId: $org, input: { kind: direct, participants: [{ userId: $user }] }) { id } } } }' '{"org": "ORGANIZATION_ID", "user": "USER_ID"}'
+python3 scripts/gql.py 'mutation ($org: UUID!, $actor: UUID!) { communication { channel { create(organizationId: $org, input: { kind: direct, actorIds: [$actor] }) { id } } } }' '{"org": "ORGANIZATION_ID", "actor": "ACTOR_ID"}'
 ```
 
 ### 4. Send the request
 
 ```sh
-python3 scripts/gql.py 'mutation ($channel: UUID!, $input: PostMessageInput!) { communication { message { post(channelId: $channel, input: $input) { id } } } }' '{"channel": "CHAT_ID", "input": {"patrolRequest": {"beaconIds": ["BEACON_ID_1", "BEACON_ID_2"], "startsAt": "2026-12-05T19:00:00Z", "endsAt": "2026-12-05T19:30:00Z", "note": "Evening patrol: check every door is locked."}}}'
+python3 scripts/gql.py 'mutation ($channel: UUID!, $input: PostMessageInput!) { communication { message { post(channelId: $channel, input: $input) { id } } } }' '{"channel": "CHAT_ID", "input": {"content": {"patrolRequest": {"beaconIds": ["BEACON_ID_1", "BEACON_ID_2"], "startsAt": "2026-12-05T19:00:00Z", "endsAt": "2026-12-05T19:30:00Z", "note": "Evening patrol: check every door is locked."}}}}'
 ```
 
 - `startsAt` and `endsAt` are both required. `startsAt` is usually now, and may be in the past. `endsAt` must be after it and in the future. Give a realistic window: about two minutes per beacon plus the walk. Only scans read inside the window fill a slot.

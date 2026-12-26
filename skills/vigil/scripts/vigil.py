@@ -88,5 +88,5 @@ def upload(organization, content, mime_type):
 
 
 def post(channel, content):
-    message = graphql(POST, {"channel": channel, "input": content})
+    message = graphql(POST, {"channel": channel, "input": {"content": content}})
     print("posted", message["communication"]["message"]["post"]["id"])
